@@ -18,6 +18,9 @@ export const nombre = x => {
 export const completo = x => `${x.b} ${nombre(x)}`;
 export const colores = x => { const c = colorCorto(x).toLowerCase(); return COLORES.filter(([, , r]) => r.test(c)).map(([k]) => k) };
 export const punto = x => { const f = colores(x), k = f.find(c => c !== "transparente") || f[0]; return (COLORES.find(([n]) => n === k) || [, "#999"])[1] };
+// fondo de cada foto según el color del armazón: los negros toman el color de su línea
+const TINTE = { "carey y marrón": "#ffdcb5", dorado: "#ffe9a6", rosa: "#ffd3e2", "rojo y bordó": "#ffc4cc", azul: "#c9dbff", "gris y metal": "#d8e3f4", transparente: "#cdeff0", violeta: "#e2ccff", naranja: "#ffcf99", beige: "#ffe6cc" };
+export const tinte = x => { const f = colores(x); return TINTE[f.find(c => TINTE[c] && c !== "transparente")] || TINTE[f.find(c => TINTE[c])] || (x.c === "sol" ? "#ffd9bd" : "#e0d9ff") };
 export const carasDe = x => Object.entries(CARAS).filter(([, c]) => c.fx.includes(x.s));
 export const url = x => `${B}p/${x.id}/`;
 export const wa = t => `https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(t)}`;
@@ -28,12 +31,16 @@ export const paraCara = (k, P) => {
   for (let i = 0; out.length < l.length; i++) porForma.forEach(g => g[i] && out.push(g[i]));
   return out;
 };
+// asesor: filtra por cara, uso y presupuesto, y mezcla formas para que haya variedad
+export const sugeridos = ({ cara, uso, tope }, P) => {
+  const l = P.filter(x => x.c === (uso === "sol" ? "sol" : "receta") && (!tope || x.p <= tope));
+  return cara ? paraCara(cara, l) : l.sort((a, b) => (a.top || 99) - (b.top || 99) || b.p - a.p);
+};
 export const tarjeta = (x, P, { lazy = true, h = "h3" } = {}) => {
   const H = hermanos(x, P), dos = x.g.length > 1;
-  return `<article class="pc" data-id="${x.id}" data-c="${x.c}">
+  return `<article class="pc" data-id="${x.id}" style="--f:${tinte(x)}">
   <a class="pc-f" href="${url(x)}" tabindex="-1" aria-hidden="true"><img src="${foto(x, 0, 1)}" alt="" width="560" height="420"${lazy ? ' loading="lazy"' : ""} decoding="async">${dos ? `<img class="pc-2" src="${foto(x, 1, 1)}" alt="" width="560" height="420" loading="lazy" decoding="async">` : ""}</a>
   ${x.c === "sol" ? `<button class="pc-add" type="button" data-sumar="${x.id}" aria-label="Agregar ${esc(completo(x))} al carrito"><svg><use href="#i-mas"/></svg></button>` : ""}
-  <div class="pc-d"><${h} class="pc-n"><a href="${url(x)}">${esc(cap(nombre(x)))}</a></${h}><p class="pc-b">${esc(x.b)}</p>
-  <p class="pc-p"><b>${money(x.p)}</b> <span>${CONFIG.cuotas} x ${cuota(x.p)}</span></p>
-  ${H.length > 1 ? `<p class="pc-c">${H.map(y => `<a href="${url(y)}" style="--c:${punto(y)}" aria-label="${esc(colorCorto(y))}"${y.id === x.id ? ' aria-current="true"' : ""}></a>`).join("")}</p>` : ""}</div></article>`;
+  <div class="pc-d"><${h} class="pc-n"><a href="${url(x)}">${esc(cap(nombre(x)))}</a></${h}><p class="pc-p">${money(x.p)}</p><p class="pc-b">${esc(x.b)}</p><p class="pc-q">${CONFIG.cuotas} x ${cuota(x.p)}</p></div>
+  ${H.length > 1 ? `<p class="pc-c">${H.map(y => `<a href="${url(y)}" style="--c:${punto(y)}" aria-label="${esc(colorCorto(y))}"${y.id === x.id ? ' aria-current="true"' : ""}></a>`).join("")}</p>` : ""}</article>`;
 };

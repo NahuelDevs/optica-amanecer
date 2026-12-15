@@ -11,19 +11,19 @@ base(BASE); const sitio = ORIGEN + BASE, aqui = import.meta.dirname, out = path.
 const leer = f => fs.readFileSync(path.join(aqui, f), "utf8"), T = JSON.parse(leer("src/catalogo.json"));
 const P = T.filter(x => x.c !== "acc" && !(x.id >= SIN_CARGAR[0] && x.id <= SIN_CARGAR[1] && SIN_CARGAR[0]));
 const L = JSON.parse(leer("src/ayuda.json"));
-const js = ["app.mjs", "datos.mjs", "comun.mjs"], v = createHash("md5").update([...js, "app.css"].map(f => leer("src/" + f)).join("") + JSON.stringify(P)).digest("hex").slice(0, 8);
+const js = ["app.mjs", "datos.mjs", "comun.mjs", "lente.mjs"], v = createHash("md5").update([...js, "app.css"].map(f => leer("src/" + f)).join("") + JSON.stringify(P)).digest("hex").slice(0, 8);
 
 fs.rmSync(out, { recursive: true, force: true }); fs.cpSync(path.join(aqui, "public"), out, { recursive: true });
 const w = (f, t) => { const p = path.join(out, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, t) };
 w("app.css", leer("src/app.css").replaceAll("{B}", BASE));
-for (const f of js) w("js/" + f, leer("src/" + f).replace(/from "\.\/(\w+)\.mjs"/g, `from "./$1.mjs?v=${v}"`));
+for (const f of js) w("js/" + f, leer("src/" + f).replace(/(from |import\()"\.\/(\w+)\.mjs"/g, `$1"./$2.mjs?v=${v}"`));
 w("js/catalogo.mjs", "export const P=" + JSON.stringify(P) + ";");
 w(".nojekyll", "");
 
 const rutas = [], pag = (ruta, o) => { if (!o.oculta) rutas.push(ruta); w(ruta.endsWith(".html") ? ruta : ruta + "index.html", pagina({ ...o, ruta, v, sitio, indexar: indexar && !o.oculta })) };
 const org = { "@context": "https://schema.org", "@type": "Optician", name: "Óptica Amanecer", url: sitio, telephone: "+" + CONFIG.wa, sameAs: [CONFIG.instagram], address: { "@type": "PostalAddress", streetAddress: "Dr. Enrique Pouey 617", addressLocality: "Las Piedras", addressRegion: "Canelones", addressCountry: "UY" } };
 pag("", { titulo: "Óptica Amanecer: lentes de receta y de sol con envío a todo el Uruguay", desc: "Lentes Ray-Ban, Guess y Agostina Italy. Elegí online, mandá la receta por foto y pagá en 12 cuotas sin interés. Envío gratis a todo el país.", cuerpo: inicio(P), clase: "p-inicio", ld: org,
-  precarga: `<link rel="preload" as="image" href="${BASE}img/nelson/hero-recorte.webp" media="(min-width:801px)" fetchpriority="high"><link rel="preload" as="image" href="${BASE}img/nelson/hero-recorte-m.webp" media="(max-width:800px)" fetchpriority="high">\n` });
+  precarga: `<link rel="preload" as="image" href="${BASE}img/campana/portada.webp" media="(min-width:801px) and (min-aspect-ratio:1001/1000)" fetchpriority="high"><link rel="preload" as="image" href="${BASE}img/campana/portada-m.webp" media="(max-width:800px),(max-aspect-ratio:1/1)" fetchpriority="high">\n` });
 for (const [c, t, d] of [["", "Tienda: todos los lentes", "Todos los armazones de receta y lentes de sol de Óptica Amanecer. Filtrá por forma, marca, color o por la forma de tu cara."], ["receta", "Lentes de receta", "Armazones de receta Ray-Ban, Guess y Agostina Italy, con cristales antirreflejo y la receta por foto."], ["sol", "Lentes de sol", "Lentes de sol Ray-Ban, Guess y Agostina Italy en 12 cuotas sin interés y con envío gratis."]])
   pag("tienda/" + (c && c + "/"), { titulo: t + " | Óptica Amanecer", desc: d, cuerpo: tienda(P, c), clase: "p-tienda" });
 for (const x of P) pag(`p/${x.id}/`, { titulo: `${completo(x)} ${codigo(x)} | Óptica Amanecer`, desc: x.d, cuerpo: ficha(x, P), clase: "p-ficha", og: foto(x).slice(BASE.length),

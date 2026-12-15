@@ -29,7 +29,7 @@ export const RESENAS = [ // textuales de Google Maps
   { n: "H. V.", t: "Excelente atención y excelente asesoramiento de la señorita que atiende y se entiende su excelente conocimiento para poder guiarnos. Super recomendable!! Amabilidad y calidad yendo de la mano." },
   { n: "A. A.", t: "Excelente atención, muy amable la muchacha que atiende. Una gran variedad de productos y buena calidad, muy conforme con mi compra!" },
 ];
-// Precios de cristales: A CONFIRMAR
+// Precios de cristales: confirmados por la óptica el 15/12/2026
 export const USO = [
   { k: "solo", t: "Solo el armazón", d: "Sin cristales, o le ponés los tuyos", p: 0 },
   { k: "mono", t: "Monofocal con antirreflejo", d: "Para ver de lejos o de cerca", p: 2900 },
@@ -59,6 +59,14 @@ export const COLORES = [["negro", "#151515", /negro/], ["carey y marrón", "#7a4
 // Estos modelos tienen foto y ficha, pero todavía no están cargados en Shopify: no se pueden cobrar y no se muestran.
 // Cuando la óptica los dé de alta, dejá [null, null] y volvé a correr el build.
 export const SIN_CARGAR = [20041, 20083];
+export const TOPES = [4000, 6000, 7000, 9000];   // filtro de precio de la tienda
+export const REGALOS = [                          // tope, foto que lo ilustra, color
+  { tope: 4000, id: 20028, c: "#c5b6ff" }, { tope: 6000, id: 20019, c: "#ffa9c6" }, { tope: 9000, id: 20026, c: "#ffa183" }, { marca: "Ray-Ban", id: 20011, c: "#ffbe4d" },
+];
+export const ASESOR = {
+  uso: [["receta", "Receta, todo el día"], ["compu", "Receta, para la compu"], ["sol", "Sol"]],
+  tope: [[7000, "Hasta $7.000"], [9000, "Hasta $9.000"], [0, "Me da igual"]],
+};
 export const FAQ = [
   ["¿Cuánto demora en llegar?", "Con receta, los armamos en 2 a 5 días hábiles desde que recibimos tu receta. Los de sol y los armazones solos salen en 1 a 3 días hábiles. Después se suma el viaje hasta tu zona."],
   ["¿Cuánto sale el envío?", "Es gratis a todo el Uruguay, sin monto mínimo. También podés retirar sin costo en Pouey 617 o Lavalleja 614, Las Piedras."],

@@ -22,12 +22,12 @@ export function pagina({ titulo, desc, ruta, cuerpo, clase = "", og = "img/og.jp
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#f28c0f">
+<meta name="theme-color" content="#100c32">
 ${indexar ? "" : '<meta name="robots" content="noindex,nofollow">\n'}<link rel="canonical" href="${sitio}${ruta}">
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${sitio}${og}"><meta property="og:type" content="website"><meta property="og:locale" content="es_UY"><meta property="og:site_name" content="Óptica Amanecer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${B}img/icono.svg" type="image/svg+xml">
-<link rel="preload" href="${B}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${B}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${B}fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 ${precarga}<link rel="stylesheet" href="${B}app.css?v=${v}">
 <script type="module" src="${B}js/app.mjs?v=${v}"></script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}
@@ -36,11 +36,11 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\
 <a class="saltar" href="#contenido">Ir al contenido</a>
 ${ICONOS}
 <p class="aviso"><a href="${B}ayuda/envios/"><b>Envío gratis</b> a todo el Uruguay</a><button type="button" data-cupon><b>${CONFIG.cupon.pct}% menos</b> en tu primera compra: ${CONFIG.cupon.codigo}</button></p>
-<header class="nav">
+<header class="nav${clase === "p-inicio" ? " sobre" : ""}" data-nav>
   <button class="ib solo-m" type="button" data-abrir="menu" aria-label="Menú"><svg><use href="#i-menu"/></svg></button>
   <a class="logo" href="${B}" aria-label="Óptica Amanecer, inicio"></a>
   <nav class="nav-l" aria-label="Principal">
-    <a href="${B}tienda/receta/">Receta</a><a href="${B}tienda/sol/">Sol</a>${marca("Ray-Ban")}${marca("Guess")}${marca("Agostina Italy", "Agostina")}<a href="${B}#tu-cara">Encontrá tu forma</a><a href="${B}#sucursales">Sucursales</a>
+    <a class="temp" href="${B}tienda/?hasta=6000" data-desde="${CONFIG.navidad.desde}" data-hasta="${CONFIG.navidad.hasta}">Regalos</a><a href="${B}tienda/receta/">Receta</a><a href="${B}tienda/sol/">Sol</a>${marca("Ray-Ban")}${marca("Guess")}${marca("Agostina Italy", "Agostina")}<a href="${B}#tu-cara">Encontrá tu forma</a><a href="${B}#sucursales">Sucursales</a>
   </nav>
   <div class="nav-a"><button class="ib" type="button" data-abrir="buscar" aria-label="Buscar"><svg><use href="#i-buscar"/></svg></button><button class="ib" type="button" data-abrir="carrito" aria-label="Abrir carrito"><svg><use href="#i-bolsa"/></svg><b class="nav-n" data-cant hidden>0</b></button></div>
 </header>
@@ -53,8 +53,8 @@ ${cuerpo}
     <div><h2>Ayuda</h2><a href="${B}ayuda/medidas/">Qué talle te queda</a><a href="${B}ayuda/envios/">Envíos y retiro</a><a href="${B}ayuda/cambios/">Cambios y devoluciones</a><a href="${B}ayuda/garantia/">Garantía</a></div>
     <div><h2>Hablemos</h2><a href="${wa("Hola, vengo de la web.")}" target="_blank" rel="noopener">WhatsApp 093 472 806</a><a href="${CONFIG.instagram}" target="_blank" rel="noopener">Instagram</a>${TIENDAS.map(t => `<span>${t.a}</span>`).join("")}</div>
   </div>
-  <div class="pie-sol" aria-hidden="true"><i></i><span>Amanecer</span></div>
-  <p class="pie-l"><a href="${B}ayuda/terminos/">Términos</a><a href="${B}ayuda/privacidad/">Privacidad</a><span>Don Nelson es un personaje de ficción. Las fotos de campaña son ilustrativas.</span></p>
+  <div class="pie-sol" aria-hidden="true"><i></i><span>amanecer</span></div>
+  <p class="pie-l"><a href="${B}ayuda/terminos/">Términos</a><a href="${B}ayuda/privacidad/">Privacidad</a><span>Las fotos con modelos son ilustrativas. Los lentes a la venta son los que ves en la tienda.</span></p>
 </footer>
 
 <dialog class="hoja izq" id="menu" aria-label="Menú"><div class="hoja-h"><b>Menú</b><button class="ib" data-cerrar aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></div>

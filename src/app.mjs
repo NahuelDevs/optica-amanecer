@@ -1,5 +1,5 @@
 import { CONFIG, USO, EXTRA, RX, TIENDAS, FORMAS, CARAS } from "./datos.mjs";
-import { base, money, cuota, esc, cap, norm, tarjeta, foto, completo, nombre, codigo, colorCorto, colores, paraCara, wa, url } from "./comun.mjs";
+import { base, money, cuota, esc, cap, norm, tarjeta, foto, completo, nombre, codigo, colorCorto, colores, sugeridos, tinte, wa, url } from "./comun.mjs";
 import { P } from "./catalogo.mjs";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -65,15 +65,15 @@ function usarCupon(c) {
 }
 const item = (l, i, editable) => {
   const x = byId[l.id];
-  return `<div class="it"><a class="it-f ${x.c}" href="${url(x)}"><img src="${foto(x, 0, 1)}" alt="" width="560" height="420"></a><b>${esc(completo(x))}<small>${esc(detalle(l))}${!editable && l.n > 1 ? `, x${l.n}` : ""}</small></b><b>${money(precio(l) * l.n)}</b>${editable ? `<div class="it-q"><button type="button" data-menos="${i}" aria-label="Uno menos">−</button><span>${l.n}</span><button type="button" data-mas="${i}" aria-label="Uno más">+</button><button class="lk" type="button" data-quitar="${i}">Quitar</button></div>` : ""}</div>`;
+  return `<div class="it"><a class="it-f" style="--f:${tinte(x)}" href="${url(x)}"><img src="${foto(x, 0, 1)}" alt="" width="560" height="420"></a><b>${esc(completo(x))}<small>${esc(detalle(l))}${!editable && l.n > 1 ? `, x${l.n}` : ""}</small></b><b>${money(precio(l) * l.n)}</b>${editable ? `<div class="it-q"><button type="button" data-menos="${i}" aria-label="Uno menos">−</button><span>${l.n}</span><button type="button" data-mas="${i}" aria-label="Uno más">+</button><button class="lk" type="button" data-quitar="${i}">Quitar</button></div>` : ""}</div>`;
 };
 const cuentas = () => `${cupon ? `<p class="li"><span>Código ${cupon}</span><span>−${money(desc())}</span></p>` : ""}<p class="li"><span>Envío</span><span>Gratis</span></p><p class="li tot"><span>Total</span><span>${money(total())}</span></p><p>${CONFIG.cuotas} cuotas sin interés de ${cuota(total())}</p>`;
 function pintar() {
   const n = carro.reduce((a, l) => a + l.n, 0), c = $("[data-cant]");
   c.textContent = n; c.hidden = !n;
   $("[data-carrito]").innerHTML = n
-    ? `<div class="car-l">${carro.map((l, i) => item(l, i, 1)).join("")}</div><div class="car-f">${cupon ? "" : `<form class="cup" data-cup><input name="c" aria-label="Código de descuento" placeholder="Código de descuento" autocomplete="off"><button class="btn chico">Aplicar</button></form>`}${cuentas()}<button class="btn osc ancho" type="button" data-comprar>Continuar con la compra</button></div>`
-    : `<div class="car-v"><p>${cupon ? `Tu ${CONFIG.cupon.pct}% ya está guardado. Elegí tus lentes y se descuenta solo.` : "Todavía no elegiste ninguno."}</p><a class="btn osc" href="${B}tienda/receta/">Ver lentes de receta</a><a class="btn" href="${B}tienda/sol/">Ver lentes de sol</a></div>`;
+    ? `<div class="car-l">${carro.map((l, i) => item(l, i, 1)).join("")}</div><div class="car-f">${cupon ? "" : `<form class="cup" data-cup><input name="c" aria-label="Código de descuento" placeholder="Código de descuento" autocomplete="off"><button class="btn chico">Aplicar</button></form>`}${cuentas()}<button class="btn pri ancho" type="button" data-comprar>Continuar con la compra</button></div>`
+    : `<div class="car-v"><p>${cupon ? `Tu ${CONFIG.cupon.pct}% ya está guardado. Elegí tus lentes y se descuenta solo.` : "Todavía no elegiste ninguno."}</p><a class="btn pri" href="${B}tienda/receta/">Ver lentes de receta</a><a class="btn" href="${B}tienda/sol/">Ver lentes de sol</a></div>`;
   const r = $("[data-resumen]");
   if (r) r.innerHTML = n ? carro.map((l, i) => item(l, i)).join("") + cuentas() : `<p>Tu carrito está vacío. <a href="${B}tienda/">Ir a la tienda</a></p>`;
 }
@@ -107,7 +107,7 @@ pintar();
 const q = $("[data-q]"), res = $("[data-resultados]");
 q.form.addEventListener("submit", e => e.preventDefault());
 const buscar = () => {
-  const w = norm(q.value).replace(/ray ?ban|rai?ban/g, "ray-ban").split(/\s+/).filter(Boolean);
+  const w = norm(q.value).replace(/ray ?ban|rai?ban/g, "ray-ban").split(/\s+/).filter(p => p && !/^(lentes?|anteojos?|gafas?|armazon(es)?|de|del|con|para|y)$/.test(p));
   const l = P.filter(x => { const t = norm([x.b, x.n, nombre(x), x.col, FORMAS[x.s], x.c, colores(x).join(" ")].join(" ")); return w.every(p => t.includes(p.length > 4 ? p.replace(/(os|as|es|s)$/, "") : p)) }).sort((a, b) => (a.top || 99) - (b.top || 99));
   res.innerHTML = l.length
     ? `<p>${w.length ? `${l.length} ${l.length === 1 ? "resultado" : "resultados"}` : "Los más elegidos"}</p><div class="grilla g3">${l.slice(0, w.length ? 12 : 3).map(x => tarjeta(x, P)).join("")}</div>`
@@ -116,26 +116,23 @@ const buscar = () => {
 q.addEventListener("input", buscar);
 $$('[data-abrir="buscar"]').forEach(b => b.addEventListener("click", buscar));
 
-/* ---------- lentes sobre la foto ---------- */
-const L = $("[data-lente]");
-if (L) {
-  let fx = innerWidth > 800 ? .79 : .5, fy = innerWidth > 800 ? .62 : .3;       // posición en fracción del cuadro
-  const poner = () => { const w = L.clientWidth, h = L.clientHeight, s = (k, v) => L.style.setProperty(k, v + "px"); s("--aw", w); s("--ah", h); s("--x", fx * w); s("--y", fy * h); s("--px", fx * w); s("--py", fy * h) };
-  const mover = (x, y) => { const c = v => Math.max(0, Math.min(1, v)); fx = c(x); fy = c(y); poner() };
-  const puntero = e => { const r = L.getBoundingClientRect(); mover((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height) };
-  L.addEventListener("pointermove", puntero); L.addEventListener("pointerdown", puntero);
-  $(".lente-k", L).addEventListener("keydown", e => { const d = { ArrowLeft: [-.03, 0], ArrowRight: [.03, 0], ArrowUp: [0, -.05], ArrowDown: [0, .05] }[e.key]; if (d) { e.preventDefault(); mover(fx + d[0], fy + d[1]) } });
-  new ResizeObserver(poner).observe(L);
+/* ---------- portada: cristales en vivo y barra transparente ---------- */
+const hero = $("[data-hero]");
+if (hero) {
+  const nav = $("[data-nav]"), foto1 = $("[data-portada]", hero);
+  new IntersectionObserver(([e]) => nav.classList.toggle("sobre", e.isIntersecting), { rootMargin: "-70px 0px 0px" }).observe(hero);
+  foto1.decode().then(() => import("./lente.mjs")).then(m => m.lente(hero)).catch(() => {});
 }
 
-/* ---------- forma de cara ---------- */
-$$("button[data-cara]").forEach(b => b.addEventListener("click", () => {
-  const k = b.dataset.cara, l = paraCara(k, P), a = $("[data-cara-link]");
-  $$("button[data-cara]").forEach(o => o.setAttribute("aria-pressed", o === b));
-  $("[data-cara-txt]").textContent = CARAS[k].d;
-  $("[data-cara-res]").innerHTML = l.slice(0, 6).map(x => tarjeta(x, P, { lazy: false })).join("");
-  a.href = `${B}tienda/?cara=${k}`; a.textContent = `Ver los ${l.length} que te quedan`;
-}));
+/* ---------- asesor ---------- */
+const A = $("[data-asesor]");
+if (A) A.addEventListener("change", () => {
+  const cara = A.elements.cara.value, uso = A.elements.uso.value, tope = +A.elements.tope.value, l = sugeridos({ cara, uso, tope }, P), a = $("[data-as-link]");
+  const q = new URLSearchParams({ ...(cara && { cara }), ...(tope && { hasta: tope }) }).toString();
+  $("[data-as-txt]").textContent = !l.length ? "Con ese presupuesto no hay ninguno para tu cara. Probá subirlo un poco." : [cara ? CARAS[cara].d : uso === "sol" ? "Estos son los lentes de sol más elegidos." : "Estos son los armazones de receta más elegidos.", uso === "compu" && `El filtro de luz azul se suma a los cristales por ${money(EXTRA.find(e => e.k === "azul").p)}.`].filter(Boolean).join(" ");
+  $("[data-as-res]").innerHTML = l.slice(0, 4).map(x => tarjeta(x, P, { lazy: false })).join("");
+  a.hidden = !l.length; a.href = `${B}tienda/${uso === "sol" ? "sol" : "receta"}/${q && "?" + q}`; a.textContent = l.length === 1 ? "Ver el modelo" : `Ver los ${l.length} modelos`;
+});
 
 /* ---------- bloques de temporada ---------- */
 $$("[data-desde]").forEach(e => { const h = new Date().toLocaleDateString("sv"); e.hidden = h < e.dataset.desde || h > e.dataset.hasta });
@@ -143,13 +140,13 @@ $$("[data-desde]").forEach(e => { const h = new Date().toLocaleDateString("sv");
 /* ---------- filtros: el estado vive en la dirección, así se puede compartir ---------- */
 const F = $("[data-filtros]");
 if (F) {
-  const G = $("[data-grilla]"), orig = $$(".pc", G), nota = $(".nota", G), panel = $("[data-panel-c]"), K = ["forma", "marca", "color", "cara", "orden"];
+  const G = $("[data-grilla]"), orig = $$(".pc", G), nota = $(".nota", G), panel = $("[data-panel-c]"), K = ["forma", "marca", "hasta", "color", "cara", "orden"];
   const aplicar = (conUrl = true) => {
     const v = Object.fromEntries(K.map(k => [k, F.elements[k].value]));
-    const ok = x => (!v.forma || x.s === v.forma) && (!v.marca || x.b === v.marca) && (!v.color || colores(x).includes(v.color)) && (!v.cara || CARAS[v.cara].fx.includes(x.s));
+    const ok = x => (!v.forma || x.s === v.forma) && (!v.marca || x.b === v.marca) && (!v.hasta || x.p <= +v.hasta) && (!v.color || colores(x).includes(v.color)) && (!v.cara || CARAS[v.cara].fx.includes(x.s));
     const l = orig.filter(c => ok(byId[c.dataset.id])), n = l.length;
     if (v.orden) l.sort((a, b) => (byId[a.dataset.id].p - byId[b.dataset.id].p) * (v.orden === "menor" ? 1 : -1));
-    const nf = ["marca", "color", "cara"].filter(k => v[k]).length;
+    const nf = ["marca", "hasta", "color", "cara"].filter(k => v[k]).length;
     if (!nf && !v.forma && !v.orden) l.splice(Math.min(8, n), 0, nota);
     G.replaceChildren(...l);
     $("[data-cuantos]").textContent = n === 1 ? "1 modelo" : `${n} modelos`; $("[data-vacio]").hidden = !!n;
@@ -213,7 +210,7 @@ if (D) {
     err.hidden = !mal.length; err.textContent = mal.map(m => m[2]).join(" ");
     if (mal.length) { if (mal[0][1]) D.elements[mal[0][1]].focus(); return }
     const t = TIENDAS.find(s => s.id === d.entrega);
-    const lineas = carro.map(l => { const x = byId[l.id], r = l.rx && RX.find(k => k.k === l.rx); return `- ${completo(x)} ${codigo(x)} (AM-${x.id}), ${detalle(l)}${l.n > 1 ? ` x${l.n}` : ""}: ${money(precio(l) * l.n)}${r ? `\n  Receta: ${r.t.toLowerCase()}` : ""}` });
+    const lineas = carro.map(l => { const x = byId[l.id], r = l.rx && RX.find(k => k.k === l.rx); return `- ${completo(x)} ${codigo(x)} (AM-${x.id}), ${detalle(l)}${l.n > 1 ? ` x${l.n}` : ""}: ${money(precio(l) * l.n)}${r ? `\n  Receta: ${r.t[0].toLowerCase() + r.t.slice(1)}` : ""}` });
     const msg = `Hola, soy ${d.nombre.trim()}. Quiero hacer este pedido de la web:\n\n${lineas.join("\n")}\n${cupon ? `\nCódigo ${cupon}: -${money(desc())}` : ""}\nTotal: ${money(total())}\nEntrega: ${envio ? `envío a ${d.dir.trim()}, ${d.ciudad.trim()}` : `retiro en ${t.n}`}\nPago: ${d.pago}\nCelular: ${d.cel.trim()}${d.nota.trim() ? `\nNota: ${d.nota.trim()}` : ""}`;
     window.open(wa(msg), "_blank", "noopener");
   });

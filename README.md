@@ -19,7 +19,10 @@ GitHub Pages publica la carpeta `docs/` de `main`. Después de cada cambio hay q
 | Portada y secciones de inicio | `src/inicio.mjs` |
 | Tienda, ficha y pedido | `src/paginas.mjs` |
 | Envíos, garantía, cambios, términos | `src/ayuda.json` |
-| Imágenes nuevas | `PROMPTS-IMAGENES.md` y `tools/nueva.py` (pide Python con `pillow`, `numpy` y `rembg`) |
+| Cristales que siguen al mouse en la portada | `src/lente.mjs` (WebGL, sin dependencias) |
+| Colores y letra | primeras líneas de `src/app.css` |
+| Regalos por precio: fechas y topes | `REGALOS` y `TOPES` en `src/datos.mjs` |
+| Imágenes nuevas | `PROMPTS-IMAGENES.md`, `referencias/` y `tools/nueva.py` (pide Python con `pillow`, `numpy` y `rembg`) |
 
 ## Pasarlo al dominio propio
 
@@ -33,4 +36,18 @@ La versión de GitHub Pages lleva `noindex` para no competir en Google con el do
 
 ## Tipografía
 
-Archivo, de Omnibus-Type, con licencia SIL OFL (`public/fonts/OFL.txt`).
+Anybody, de Tyler Finck, para títulos (`public/fonts/Anybody-OFL.txt`) y Archivo, de Omnibus-Type, para textos (`public/fonts/OFL.txt`). Las dos con licencia SIL OFL.
+
+## Fotos de campaña
+
+Son de Unsplash, con su [licencia](https://unsplash.com/license) de uso comercial gratuito. Los modelos llevan lentes que la óptica no vende, por eso el pie de la web aclara que son ilustrativas. Se reemplazan con `PROMPTS-IMAGENES.md`.
+
+| Archivo en `public/img/campana/` | Original |
+|---|---|
+| `portada` | https://unsplash.com/photos/RIYhT7MtB2Q |
+| `perfil` | https://unsplash.com/photos/eS7mwDGYsLU |
+| `receta` | https://unsplash.com/photos/dWq9m57mKeU |
+| `armado` | https://unsplash.com/photos/MGGLJCAVvKs |
+| `sonrisa` | https://unsplash.com/photos/xD0kliAPnpk |
+
+`regalo` y `clubmaster` salen de los banners que la óptica ya usaba.
