@@ -1,5 +1,4 @@
 // node build.mjs                      → docs/ para GitHub Pages (/optica-amanecer/)
-// BASE=/ SITIO=https://www.opticaamanecer.uy INDEXAR=1 SALIDA=dist node build.mjs → versión para el dominio propio
 import fs from "node:fs"; import path from "node:path"; import { createHash } from "node:crypto";
 import { SIN_CARGAR, CONFIG } from "./src/datos.mjs";
 import { base, completo, codigo, colorCorto, foto, url } from "./src/comun.mjs";
