@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Spray limpiador">
+<rect width="320" height="240" fill="#F6F4EF"/>
+<g fill="none" stroke="#0F2238" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="124" y="104" width="72" height="104" rx="12"/>
+  <path d="M142 104V76h36v28"/>
+  <path d="M142 76h-22l-14-14"/>
+  <rect x="136" y="132" width="48" height="36" rx="5"/>
+  <path d="M92 50h10M78 68h10M96 84h10" stroke-linecap="round"/>
+</g>
+</svg>

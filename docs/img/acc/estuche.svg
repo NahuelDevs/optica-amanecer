@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Estuche rígido">
+<rect width="320" height="240" fill="#F6F4EF"/>
+<g fill="none" stroke="#0F2238" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M72 148c0-30 40-48 88-48s88 18 88 48v20a8 8 0 0 1-8 8H80a8 8 0 0 1-8-8z"/>
+  <path d="M72 148c0-18 40-30 88-30s88 12 88 30"/>
+  <path d="M136 94c0-12 10-20 24-20s24 8 24 20"/>
+</g>
+</svg>
